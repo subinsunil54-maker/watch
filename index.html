@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brasa 38 watch</title>
+<meta name="claude:search" content="A scroll-driven 3D product site for Brasa 38, a fictional cushion-case automatic watch. It opens with the logo, which breaks into particles that build the watch. Scrolling carries the watch through a day as its shadow swings round like a sundial, orbits it with a ring of words, lifts it apart layer by layer, shows its movement inside a fluid particle field you can stir, switches off the lights, lays its bracelet out like a river of pebbles, tells its story in five big lines and two short notes between studio pictures, and turns it through steel, copper, onyx and gold. Pearl, smoke and graphite colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Outfit:wght@300..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>/* A reload always starts again from the top with the entrance; a shared link to a chapter goes straight there.
+   scene.js lifts the dark start, and the timer is a safety net. */
+try{history.scrollRestoration='manual';if(location.hash&&performance.getEntriesByType('navigation')[0]?.type==='reload')history.replaceState(null,'',location.pathname+location.search)}catch{}
+if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const c=document.documentElement.classList;c.add('intro');setTimeout(()=>c.remove('intro'),15000)}</script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="mark" aria-hidden="true"></canvas>
+<button id="skip" type="button">Skip intro</button>
+<main>
+  <section id="top" style="height:240vh">
+    <h1 class="back" aria-label="Brasa"><span aria-hidden="true">B</span><span aria-hidden="true">r</span><span aria-hidden="true">a</span><span aria-hidden="true">s</span><span aria-hidden="true">a</span></h1>
+    <div class="copy low"><p class="lead">A 38 mm automatic, shaped like a river stone.</p><p class="hint">Scroll slowly</p></div>
+  </section>
+
+  <section id="day" style="height:440vh">
+    <div class="copy">
+      <p class="big" id="time">06:30</p>
+      <div class="notes">
+        <div><h2>Morning</h2><p>Low sun reaches the flutes first. They throw a thin line of light across the dial before the rest of the watch wakes up.</p></div>
+        <div><h2>Midday</h2><p>The light comes straight down, the shadow tucks in underneath, and every marker reads at a glance.</p></div>
+        <div><h2>Evening</h2><p>The shadow stretches out again and the steel turns warm. Your wrist has wound it for tomorrow.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="case" style="height:300vh">
+    <div class="copy">
+      <h2 data-split>One curve, all the way round</h2>
+      <p>The case is neither round nor square. A single unbroken line runs around it, so light can travel the whole edge without meeting a corner.</p>
+    </div>
+  </section>
+
+  <section id="parts">
+    <div class="copy intro"><h2 data-split>Nine layers deep</h2><p>From the crystal down to the bracelet, in the order a watchmaker would lift them out.</p></div>
+    <ol id="steps">
+      <li><h3>Crystal</h3><p>Domed sapphire, 1.6 mm at the centre. It stands proud of the ring so it catches light before the steel does.</p></li>
+      <li><h3>Fluted ring</h3><p>Each flute is a small mirror. A sloped inner wall carries the minute marks down to the dial.</p></li>
+      <li><h3>Hands</h3><p>Two tapered blades and a sweeping ember needle. They are showing your local time.</p></li>
+      <li><h3>Dial</h3><p>Pressed with rays that spread from the centre. The round window at nine looks straight down onto the balance.</p></li>
+      <li><h3>Mainplate</h3><p>The floor of the movement. Everything that turns is located from holes drilled in this one disc.</p></li>
+      <li><h3>Gear train</h3><p>The barrel stores the energy, the wheels divide it, and the balance decides when to let it go.</p></li>
+      <li><h3>Bridges</h3><p>Striped plates that hold the upper pivots. Ruby bearings keep steel from rubbing on steel.</p></li>
+      <li><h3>Rotor</h3><p>A half-moon of dense metal. Every movement of your arm swings it and winds the spring.</p></li>
+      <li><h3>Case and bracelet</h3><p>The shell that holds it all, closed by a band of small steel pebbles.</p></li>
+    </ol>
+  </section>
+
+  <section id="heart" style="height:430vh">
+    <div class="copy">
+      <h2 data-split>Eight beats a second</h2>
+      <p>Energy leaves the spring as a steady current. The balance wheel swings back and forth and lets it through one tick at a time.</p>
+      <p class="hint">Move through the current to stir it</p>
+    </div>
+  </section>
+
+  <section id="night" style="height:320vh">
+    <div class="copy">
+      <h2 data-split>It keeps a little daylight</h2>
+      <p>Markers and hands store light through the day and give it back as a low glow, dim enough not to wake anyone.</p>
+    </div>
+  </section>
+
+  <section id="stone" style="height:460vh">
+    <div class="copy center">
+      <h2 data-split>Picked up from the water</h2>
+      <p>The flanks are brushed and the edges polished. That thin bright line is the only place the two meet.</p>
+    </div>
+  </section>
+
+  <section id="profile" style="height:340vh">
+    <div class="copy center">
+      <p class="big"><span id="mm">11.2</span> mm</p>
+      <p>From wrist to crystal. Low enough to disappear under a cuff and to forget by lunchtime.</p>
+    </div>
+  </section>
+
+  <section id="bracelet" style="height:420vh">
+    <div class="copy corner">
+      <h2 data-split>Laid like river stones</h2>
+      <p>Rows of three brushed pebbles alternate with rows of two polished ones. No link lines up with its neighbour, so the band bends like fabric.</p>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="tale one">
+      <h2 class="say"><span data-fade>Quiet steel</span> <span data-fade>made to be</span> <span data-fade>worn hard</span> <span data-fade>and kept</span> <span data-fade>for good</span></h2>
+      <figure class="a" data-speed="0.15" data-from="down"><img src="images/studio-1.jpg" width="1200" height="1500" alt="The Brasa 38 seen straight on against a black studio background" loading="lazy" decoding="async"></figure>
+      <figure class="b" data-speed="-0.05" data-from="left"><img src="images/studio-2.jpg" width="1200" height="1500" alt="Side view of the steel case, crown and bracelet" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="tale two">
+      <div class="small">
+        <div><h3 data-fade>The steel</h3><p data-fade>The case starts as one solid block. Eleven passes take it down to a curve you can follow with a fingertip.</p></div>
+        <div><h3 data-fade>The wrist</h3><p data-fade>Every pebble in the bracelet moves on its own, so it settles where your arm does and warms up within a minute.</p></div>
+      </div>
+      <figure class="c" data-speed="-0.1" data-from="mid"><img src="images/studio-3.jpg" width="1200" height="1500" alt="The Brasa 38 standing on a block of black stone, three-quarter view" loading="lazy" decoding="async"></figure>
+      <figure class="d" data-speed="0.2" data-from="right"><img src="images/studio-4.jpg" width="1200" height="1500" alt="Close-up of the dial, fluted ring and open balance window" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section id="finishes" style="height:640vh">
+    <div id="stage"><h2 id="fname" class="back" aria-live="polite">Steel</h2></div>
+    <p id="fdesc" class="fx"></p>
+    <div id="swatches" class="fx" role="group" aria-label="Choose a metal"></div>
+  </section>
+
+  <section id="specs" style="height:170vh">
+    <div class="copy"><h2 class="sr">The measurements</h2><dl id="dl"></dl></div>
+  </section>
+</main>
+<footer id="end">
+  <p class="word" aria-hidden="true">Brasa</p>
+  <div><p>Brasa is an imagined watch, so the specifications are sample content.</p><a href="#top">Back to the start</a></div>
+</footer>
+<p id="nogl" hidden>This browser could not start 3D graphics, so the watch is not shown.</p>
+<script src="three.min.js"></script>
+<script src="watch.js"></script>
+<script src="fluid.js"></script>
+<script src="intro.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

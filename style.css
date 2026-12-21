@@ -1,0 +1,143 @@
+/* Kamerik 105 sets headlines and reading text, Mona Sans sets the product: its name, metals and numbers.
+   Kamerik is read from the visitor's computer; to serve it to everyone, add url("fonts/....woff2") after each local(). */
+@font-face{font-family:"Kamerik 105";font-weight:300;src:local("Kamerik 105 Light"),local("Kamerik105-Light")}
+@font-face{font-family:"Kamerik 105";font-weight:400;src:local("Kamerik 105 Book"),local("Kamerik105-Book")}
+@font-face{font-family:"Kamerik 105";font-weight:700;src:local("Kamerik 105 Bold"),local("Kamerik105-Bold")}
+:root{--text:"Kamerik 105","Outfit",system-ui,sans-serif;--product:"Mona Sans",system-ui,sans-serif;color-scheme:light;--bg:#e6e5e1;--ink:#111316;--g:max(4.4vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#e6e5e1}
+body{margin:0;color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:clip;transition:color .4s}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
+h1,h2,h3,.back,.word,.big,dd,.lead{font-weight:400;letter-spacing:-.035em}
+.back,.word,.big,dd{font-family:var(--product);font-stretch:125%}
+h2{font-size:clamp(34px,4.9vw,84px);line-height:1;text-wrap:balance}
+h3{font-size:clamp(27px,3.2vw,52px);line-height:1.02}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+
+/* back to front: silk light, giant type, watch, copy */
+#sky,#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:-1}#gl{z-index:1}
+.back{z-index:0}.copy,.fx{z-index:2}
+
+/* entrance */
+html.intro,html.intro body{background:#0a0b0d}
+#top .low{transition:opacity .9s}
+.intro #top .low,.intro #top h1{opacity:0!important;pointer-events:none}
+.veil #gl{z-index:3}
+#mark{display:none;position:fixed;z-index:4;left:50%;top:50%;translate:-50% -50%;opacity:0;pointer-events:none}.intro #mark{display:block}
+#skip{display:none;position:fixed;z-index:6;right:var(--g);bottom:max(22px,4vh);min-height:44px;padding:0 4px;border:0;background:none;color:#f1f1ee;font:500 15px var(--text);cursor:pointer;opacity:.7}
+#skip:hover{opacity:1}.intro #skip{display:block}
+
+section{position:relative;padding-inline:var(--g)}
+.copy{position:sticky;top:0;height:100vh;height:100svh;width:min(34rem,42vw);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.copy p{max-width:25rem}
+.copy.center{width:auto;align-items:center;justify-content:flex-start;text-align:center;padding-top:13vh}
+.center h2{max-width:13em}.center .big{font-size:clamp(64px,9.4vw,170px)}
+.copy.corner{justify-content:flex-start;padding-top:15vh}
+.intro{position:relative}
+@media(min-width:761px) and (min-aspect-ratio:9/10){#bracelet .copy{width:auto;flex-direction:row;justify-content:space-between;align-items:flex-start;gap:6vw}#bracelet h2{flex:0 1 46vw}#bracelet .copy p{max-width:21rem}}
+.word i,[data-split] i{display:inline-block;font-style:normal;will-change:transform,opacity}
+.lead{font-size:clamp(20px,1.9vw,32px);line-height:1.15}
+.hint{font-size:15px;font-weight:500}
+
+#top h1{position:sticky;top:0;height:100vh;height:100svh;margin-inline:calc(var(--g)*-1);display:flex;justify-content:center;align-items:center;font-size:min(29vw,74vh);line-height:.8;letter-spacing:-.055em}
+#top h1 span{display:block;will-change:transform}
+#top .low{position:absolute;top:0;justify-content:flex-end;padding-bottom:6vh;gap:12px;width:min(23rem,80vw)}
+
+#steps{list-style:none;position:relative;z-index:2}
+#steps li{height:74vh;display:flex;flex-direction:column;justify-content:center;gap:14px;width:min(24rem,36vw)}
+.big{font-size:clamp(58px,7.6vw,140px);line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.notes{display:grid}
+.notes div{grid-area:1/1;display:grid;gap:16px;align-content:start;will-change:transform,opacity}
+.copy .big{max-width:none;margin-left:-.04em}
+
+/* story: words fade through as they cross the screen, pictures drift at their own speed */
+#story{padding-block:34vh 30vh}
+.tale{--z:clamp(54px,9.6vw,210px);position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.say{grid-column:1/13;grid-row:1;font-size:var(--z);line-height:.98;letter-spacing:-.045em;text-wrap:nowrap}
+.say span{display:block}.say span:nth-child(2){margin-left:2.1em}.say span:nth-child(4){margin-left:2.9em}.say span:nth-child(5){margin-left:3.7em}
+.small{display:grid;gap:clamp(36px,6vh,64px) 24px}
+.small>div{display:grid;gap:12px;align-content:start}
+.small h3{font-size:clamp(22px,1.7vw,30px);line-height:1.1;letter-spacing:-.02em}
+.small p{max-width:23rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-fade] i{font-style:normal;will-change:opacity}
+figure{margin:0;overflow:hidden;will-change:transform}
+figure>*{display:block;width:100%;height:116%;margin-top:-8%;object-fit:cover;will-change:transform}
+.tale figure{aspect-ratio:4/5;background:#101114}
+.one .a{grid-column:11/13;grid-row:1}
+.one .b{grid-column:1/3;grid-row:1;margin-top:calc(var(--z)*3.08)}
+.two{margin-top:20vh}
+.two .small{grid-column:1/4;align-self:center}.two .c{grid-column:6/9}.two .d{grid-column:11/13;margin-top:30vh}
+
+#stage{position:sticky;top:0;height:100vh;height:100svh;margin-inline:calc(var(--g)*-1);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:clip}
+#stage:active{cursor:grabbing}
+#fname{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;line-height:.8;letter-spacing:-.055em;font-size:min(calc(150vw/var(--n,5)),34vw,78vh);will-change:transform}
+.fx{position:fixed;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.fx.on{opacity:1;visibility:visible}
+#fdesc{left:var(--g);bottom:max(30px,5vh);max-width:17rem}
+#swatches{right:var(--g);bottom:max(18px,4vh);display:flex;flex-direction:column;align-items:flex-end}
+#swatches button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 18px var(--product);font-stretch:115%;cursor:pointer;opacity:.55;transition:opacity .3s}
+#swatches button:hover,#swatches [aria-pressed=true]{opacity:1}
+#swatches i{width:14px;height:14px;border-radius:5px;box-shadow:0 0 0 1px #fff6;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+#swatches [aria-pressed=true] i{width:64px}
+
+/* measurements: three figures either side of the watch */
+#specs .copy{width:auto}
+#dl{display:grid;grid-auto-flow:column;grid-template:repeat(3,auto)/auto auto;justify-content:space-between;row-gap:clamp(44px,11vh,120px)}
+#dl div{display:grid;gap:6px;will-change:transform,opacity}#dl div:nth-child(n+4){text-align:right}
+#dl dd{font-size:clamp(32px,3.7vw,76px);line-height:1}
+
+footer{position:relative;height:100vh;height:100svh;padding:0 var(--g) 28px;display:flex;flex-direction:column;justify-content:flex-end}
+footer .word{position:absolute;inset:0;z-index:0;display:flex;justify-content:center;align-items:center;font-size:min(29vw,74vh);letter-spacing:-.055em;line-height:.8;overflow:clip}
+footer div{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+#nogl{position:fixed;z-index:6;bottom:12px;left:var(--g);right:var(--g);background:#0b0c0e;color:#f1f1ee;padding:12px 16px;border-radius:10px}
+
+@media(max-width:760px),(max-aspect-ratio:9/10){
+  .copy,.copy.center{width:100%}
+  .copy{justify-content:flex-end;padding-bottom:6vh}
+  .copy.center{justify-content:flex-start;padding-top:9vh}
+  .copy.corner{justify-content:flex-end}
+  #steps li{width:100%}
+  #top h1,footer .word{align-items:flex-start;padding-top:15vh}
+  #fname{place-items:start center;padding-top:13vh;font-size:min(calc(128vw/var(--n,5)),26vw)}
+  #fdesc{right:var(--g);max-width:none;text-align:center;bottom:84px}
+  #swatches{left:var(--g);flex-direction:row;justify-content:center;gap:16px}
+  #swatches button{font-size:15px;gap:7px}#swatches [aria-pressed=true] i{width:26px}
+  .tale{--z:clamp(40px,14.4vw,120px);display:flex;flex-direction:column}
+  .say span:nth-child(2){margin-left:.6em}.say span:nth-child(4){margin-left:1.6em}.say span:nth-child(5){margin-left:0}
+  .one .a{align-self:flex-end;width:46%;margin-top:9vh}.one .b{width:40%;margin-top:-12vh}
+  .two{margin-top:14vh}.two .c{order:-1;align-self:center;width:64%;margin-bottom:9vh}.two .d{align-self:flex-end;width:46%;margin-top:9vh}
+  .tale .small{align-self:flex-start;width:78%}
+  #dl{row-gap:26px}#dl dd{font-size:clamp(25px,7.6vw,52px)}
+}
+
+/* phones: the words never travel. scene.js adds .pocket, pins each chapter's words to one place and fades them;
+   the sections only supply scroll length */
+html.pocket{overflow-x:clip}.pocket main,.pocket footer{overflow-x:clip}
+.pocket #gl,.pocket #sky{height:100lvh}
+.pocket .copy,.pocket #top .low,.pocket #steps{position:fixed;top:0;left:0;right:0;width:100%;height:100svh;padding:0 var(--g) max(28px,4.5svh);gap:14px;pointer-events:none;will-change:opacity}
+.pocket .copy.center{padding-top:9svh}
+.pocket .copy p,.pocket #steps p{font-size:clamp(14.5px,2.3vw,22px);line-height:1.5;max-width:27em}
+.pocket .copy p.lead{font-size:clamp(20px,3.2vw,32px);line-height:1.2}.pocket .copy p.hint{font-size:clamp(13px,1.9vw,18px)}.pocket #top .low p.hint{font-size:clamp(15px,2.1vw,20px)}
+.pocket .copy p.big{font-size:clamp(42px,12vw,100px);line-height:.95;max-width:none}
+.pocket .notes div{gap:8px}
+.pocket .copy h2{font-size:clamp(27px,5vw,44px)}.pocket #steps h3{font-size:clamp(22px,4vw,36px)}
+.pocket .tale{--z:clamp(34px,12vw,100px)}.pocket .small h3{font-size:clamp(19px,2.9vw,26px)}.pocket .small p,.pocket footer div{font-size:clamp(14.5px,2.3vw,20px);line-height:1.5}
+.pocket #dl dt{font-size:clamp(13px,2vw,18px)}.pocket #dl dd{font-size:clamp(21px,6.2vw,44px)}.pocket #dl div{gap:4px}
+.pocket #swatches button{font-size:clamp(13.5px,2vw,18px)}
+.pocket:not(.veil) #top .low{transition:none}
+.pocket #steps{display:grid;align-content:end}
+.pocket #steps li{grid-area:1/1;height:auto;gap:10px;justify-content:flex-start}
+.pocket #top h1{height:100svh;padding-top:14svh}
+.pocket #fname{position:fixed;inset:0 0 auto;height:100svh;padding-top:12svh}
+.pocket #swatches{bottom:auto;top:calc(100svh - 64px)}
+.pocket #fdesc{bottom:auto;top:calc(100svh - 72px);translate:0 -100%;font-size:clamp(14.5px,2.3vw,22px);line-height:1.5}
+.pocket #heart{touch-action:pan-y}
+.pocket footer{height:100lvh}.pocket footer .word{padding-top:14svh}
+.pocket #top{height:190vh!important}.pocket #day{height:340vh!important}.pocket #case{height:240vh!important}.pocket #parts{height:720vh}
+.pocket #heart{height:300vh!important}.pocket #night{height:240vh!important}.pocket #stone{height:280vh!important}.pocket #profile{height:240vh!important}
+.pocket #bracelet{height:290vh!important}.pocket #finishes{height:500vh!important}.pocket #specs{height:170vh!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
